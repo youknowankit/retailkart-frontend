@@ -1,0 +1,53 @@
+
+const products = [
+    {
+        id: "1",
+        name: "Wireless Headphones",
+        category: "Electronics",
+        price: 2499,
+        originalPrice: 3499,
+        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80",
+        slug: "wireless-headphones",
+        badge: "Bestseller",
+        rating: 4.8,
+        reviewCount: 124,
+    },
+    {
+        id: "2",
+        name: "Classic Wrist Watch",
+        category: "Accessories",
+        price: 1899,
+        originalPrice: 2499,
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80",
+        slug: "classic-wrist-watch",
+        badge: "Popular",
+        rating: 4.6,
+        reviewCount: 86,
+    },
+    {
+        id: "3",
+        name: "Casual Sneakers",
+        category: "Fashion",
+        price: 2199,
+        originalPrice: null,
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop&q=80",
+        slug: "casual-sneakers",
+        badge: null,
+        rating: 4.5,
+        reviewCount: 52,
+    },
+    {
+        id: "4",
+        name: "Modern Table Lamp",
+        category: "Home & Living",
+        price: 1499,
+        originalPrice: 1999,
+        image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600&auto=format&fit=crop&q=80",
+        slug: "modern-table-lamp",
+        badge: "Special Pick",
+        rating: 4.7,
+        reviewCount: 73,
+    },
+];
+
+export default products;
