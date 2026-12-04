@@ -20,3 +20,10 @@ export const getProducts = async ({
 
     return response.data.data;
 };
+
+
+export const getProductBySlug = async (slug) => {
+    const response = await api.get(`/products/slug/${slug}`);
+
+    return response.data.data;
+};

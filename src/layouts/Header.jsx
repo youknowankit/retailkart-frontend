@@ -1,6 +1,16 @@
 import { Link } from "react-router";
+import { useAuth } from "../features/auth/useAuth.js";
 
 function Header() {
+  const { user, isAuthenticated, isLoading, logout } = useAuth();
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+    } catch (error) {
+      console.error("Logout failed:", error);
+    }
+  };
   return (
     <header className="sticky top-0 z-50 bg-white shadow-sm">
       {/* Announcement Bar */}
@@ -16,7 +26,6 @@ function Header() {
             Retail<span className="text-violet-600">Kart</span>
           </span>
         </Link>
-
         {/* Search */}
         <form
           className="order-3 flex w-full overflow-hidden rounded-full border-2 border-slate-200 bg-slate-50 transition focus-within:border-indigo-500 md:order-none md:mx-6 md:flex-1"
@@ -41,13 +50,36 @@ function Header() {
 
         {/* Account and Cart */}
         <div className="flex items-center gap-5 sm:gap-7">
-          <Link
-            to="/login"
-            className="text-sm font-semibold text-slate-700 transition hover:text-indigo-600"
-          >
-            <span className="block text-xs text-slate-400">Welcome</span>
-            Account
-          </Link>
+          <div className="text-sm font-semibold text-slate-700">
+            {isLoading ? (
+              <span className="text-slate-400">Account...</span>
+            ) : isAuthenticated ? (
+              <div className="flex flex-col items-start">
+                <span className="text-xs text-slate-400">Welcome</span>
+                <span className="text-indigo-700">{user.firstName}</span>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="mt-1 text-xs text-slate-500 transition hover:text-red-600"
+                >
+                  Logout
+                </button>
+              </div>
+            ) : (
+              <div className="flex flex-col">
+                <span className="text-xs text-slate-400">Welcome</span>
+                <Link to="/login" className="transition hover:text-indigo-600">
+                  Account / Login
+                </Link>
+                <Link
+                  to="/signup"
+                  className="text-xs text-indigo-500 hover:text-indigo-700"
+                >
+                  Create account
+                </Link>
+              </div>
+            )}
+          </div>
 
           <Link
             to="/cart"
