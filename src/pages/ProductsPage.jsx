@@ -69,6 +69,14 @@ function ProductsPage() {
     fetchProducts();
   }, [currentPage, debouncedSearch, selectedCategory, sort]);
 
+  const clearFilters = () => {
+    setSearch("");
+    setDebouncedSearch("");
+    setSelectedCategory("");
+    setSort("newest");
+    setCurrentPage(1);
+  };
+
   return (
     <section className="mx-auto min-h-screen max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-10">
       {/* Page Heading */}
@@ -185,6 +193,13 @@ function ProductsPage() {
               <option value="priceHighToLow">Price: High to Low</option>
             </select>
           </div>
+          <button
+            type="button"
+            onClick={clearFilters}
+            className="whitespace-nowrap rounded-xl border border-indigo-200 px-4 py-3 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-50"
+          >
+            Clear Filters
+          </button>
         </div>
 
         {pagination && (
