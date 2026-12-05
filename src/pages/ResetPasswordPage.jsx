@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router";
 import { resetPassword } from "../features/auth/authService";
 
@@ -14,6 +14,7 @@ function ResetPasswordPage() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [countdown, setCountdown] = useState(null);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -48,6 +49,7 @@ function ResetPasswordPage() {
         newPassword: "",
         confirmPassword: "",
       });
+      setCountdown(3);
     } catch (error) {
       setError(
         error.response?.data?.details?.map((item) => item.message).join(", ") ||
@@ -58,6 +60,21 @@ function ResetPasswordPage() {
       setIsSubmitting(false);
     }
   };
+
+  useEffect(() => {
+    if (countdown === null) return;
+
+    if (countdown === 0) {
+      window.location.href = "/login";
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      setCountdown((previous) => previous - 1);
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, [countdown]);
 
   return (
     <section className="flex min-h-[70vh] items-center justify-center px-4 py-12">
@@ -80,62 +97,80 @@ function ResetPasswordPage() {
             {error}
           </div>
         )}
+        {countdown === null ? (
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <label
+                htmlFor="newPassword"
+                className="mb-2 block text-sm font-medium text-gray-700"
+              >
+                New Password
+              </label>
 
-        <form onSubmit={handleSubmit} className="space-y-5">
-          <div>
-            <label
-              htmlFor="newPassword"
-              className="mb-2 block text-sm font-medium text-gray-700"
+              <input
+                id="newPassword"
+                name="newPassword"
+                type="password"
+                value={formData.newPassword}
+                onChange={handleChange}
+                autoComplete="new-password"
+                minLength={8}
+                maxLength={72}
+                required
+                className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                placeholder="Enter new password"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="confirmPassword"
+                className="mb-2 block text-sm font-medium text-gray-700"
+              >
+                Confirm New Password
+              </label>
+
+              <input
+                id="confirmPassword"
+                name="confirmPassword"
+                type="password"
+                value={formData.confirmPassword}
+                onChange={handleChange}
+                autoComplete="new-password"
+                minLength={8}
+                maxLength={72}
+                required
+                className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                placeholder="Confirm new password"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={isSubmitting || !token}
+              className="w-full rounded-lg bg-indigo-600 py-3 font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              New Password
-            </label>
+              {isSubmitting ? "Resetting..." : "Reset Password"}
+            </button>
+          </form>
+        ) : (
+          <div className="text-center">
+            <p className="text-green-600 font-medium">
+              Your password has been reset successfully!
+            </p>
 
-            <input
-              id="newPassword"
-              name="newPassword"
-              type="password"
-              value={formData.newPassword}
-              onChange={handleChange}
-              autoComplete="new-password"
-              minLength={8}
-              maxLength={72}
-              required
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
-              placeholder="Enter new password"
-            />
-          </div>
+            <p className="mt-3 text-sm text-gray-600">
+              Redirecting to login in {countdown} seconds...
+            </p>
 
-          <div>
-            <label
-              htmlFor="confirmPassword"
-              className="mb-2 block text-sm font-medium text-gray-700"
+            {/* <Link
+              to="/login"
+              className="mt-4 inline-block text-blue-600 hover:underline"
             >
-              Confirm New Password
-            </label>
-
-            <input
-              id="confirmPassword"
-              name="confirmPassword"
-              type="password"
-              value={formData.confirmPassword}
-              onChange={handleChange}
-              autoComplete="new-password"
-              minLength={8}
-              maxLength={72}
-              required
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
-              placeholder="Confirm new password"
-            />
+              Return to Login
+            </Link> */}
           </div>
-
-          <button
-            type="submit"
-            disabled={isSubmitting || !token}
-            className="w-full rounded-lg bg-indigo-600 py-3 font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {isSubmitting ? "Resetting..." : "Reset Password"}
-          </button>
-        </form>
+        )}
 
         {message && (
           <div className="mt-5 text-center">
