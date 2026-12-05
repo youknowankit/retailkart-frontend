@@ -16,7 +16,7 @@ export function AuthProvider({ children }) {
   const refreshAuth = async () => {
     try {
       const response = await getCurrentUser();
-      setUser(response.data.user);
+      setUser(response.data);
     } catch (error) {
       if (error.response?.status !== 401) {
         setUser(null);
@@ -27,7 +27,7 @@ export function AuthProvider({ children }) {
         await refreshSession();
 
         const response = await getCurrentUser();
-        setUser(response.data.user);
+        setUser(response.data);
       } catch {
         setUser(null);
       }
